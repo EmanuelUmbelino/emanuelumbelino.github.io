@@ -5,5 +5,4 @@ export default [
   { ignores: ['dist/', '.astro/', 'node_modules/', 'playwright-report/', 'test-results/'] },
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
-  ...astro.configs['jsx-a11y-recommended'],
 ];

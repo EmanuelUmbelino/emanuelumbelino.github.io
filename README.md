@@ -10,6 +10,7 @@ Personal portfolio of **Emanuel Umbelino**, a full-stack software engineer speci
 - [Astro](https://astro.build): static site, zero JavaScript by default
 - [Tailwind CSS v4](https://tailwindcss.com): design tokens with a palette built around `#002882`, light and dark themes
 - TypeScript (strictest)
+- Fonts: Inter and JetBrains Mono variable `woff2` files, self-hosted in `public/fonts` (latin and latin-ext subsets, OFL)
 - i18n: English (`/`) and Brazilian Portuguese (`/pt/`), see [Languages](#languages)
 - Playwright + axe-core: end-to-end and accessibility tests (WCAG 2.2 AA and axe best practices), see [Accessibility](#accessibility)
 - Lighthouse CI: accessibility and SEO must score 100, best practices 95+, performance 90+
@@ -103,4 +104,4 @@ Scroll-snap carousel ([`src/scripts/carousel.ts`](src/scripts/carousel.ts)) that
 
 > **One-time setup:** under _Settings → Pages → Build and deployment → Source_, select **GitHub Actions**.
 
-Dependabot opens grouped npm updates weekly (`astro`, `tailwind`, `lint-and-test`) and GitHub Actions updates monthly.
+Dependabot opens one grouped PR a month for npm minor and patch updates and one for GitHub Actions; major versions get their own PR. Dependabot security updates are enabled, so advisories are fixed as soon as they are published instead of waiting for the monthly run.
