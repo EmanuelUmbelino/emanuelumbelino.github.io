@@ -9,6 +9,8 @@ updates:
         patterns: ['astro', '@astrojs/*']
       tailwind:
         patterns: ['tailwindcss', '@tailwindcss/*', 'prettier-plugin-tailwindcss']
+      fonts:
+        patterns: ['@fontsource*']
       lint-and-test:
         patterns:
           [
