@@ -1,27 +1,19 @@
 version: 2
 updates:
+  # One PR a month for all minor and patch bumps; majors still get their own PR.
+  # Security fixes are opened immediately by Dependabot security updates.
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
-      astro:
-        patterns: ['astro', '@astrojs/*']
-      tailwind:
-        patterns: ['tailwindcss', '@tailwindcss/*', 'prettier-plugin-tailwindcss']
-      fonts:
-        patterns: ['@fontsource*']
-      lint-and-test:
-        patterns:
-          [
-            'eslint*',
-            'typescript-eslint',
-            '@typescript-eslint/*',
-            'prettier*',
-            '@playwright/*',
-            '@axe-core/*',
-          ]
+      npm:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
