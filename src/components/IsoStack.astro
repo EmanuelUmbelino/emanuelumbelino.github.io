@@ -1,0 +1,72 @@
+---
+/**
+ * Prisma motif: stacked isometric glass slices, Frost on top down to Abyss.
+ * Purely decorative.
+ */
+interface Props {
+  class?: string;
+  /** Number of slices (2–5). */
+  layers?: number;
+}
+
+const { class: className, layers = 4 } = Astro.props;
+
+const palette = [
+  { top: ['#ffffff', '#eef3f8'], side: '#d6e4f0', opacity: 0.75 },
+  { top: ['#d6e4f0', '#a9c4dc'], side: '#a9c4dc', opacity: 0.8 },
+  { top: ['#a9c4dc', '#5a86b4'], side: '#5a86b4', opacity: 0.85 },
+  { top: ['#5a86b4', '#2e5280'], side: '#2e5280', opacity: 0.9 },
+  { top: ['#2e5280', '#0f2038'], side: '#0f2038', opacity: 0.95 },
+];
+const count = Math.min(Math.max(layers, 2), palette.length);
+const slices = palette.slice(palette.length - count);
+// Keep the light slice on top whatever the count.
+slices[0] = palette[0]!;
+
+const cx = 160;
+const hw = 140; // half width
+const hh = 70; // half height (2:1 isometric)
+const gap = 50;
+const thick = 10;
+const height = hh * 2 + gap * (count - 1) + thick + 4;
+const uid = `iso-${Math.random().toString(36).slice(2, 8)}`;
+
+const face = (cy: number) => `${cx},${cy - hh} ${cx + hw},${cy} ${cx},${cy + hh} ${cx - hw},${cy}`;
+const left = (cy: number) =>
+  `${cx - hw},${cy} ${cx},${cy + hh} ${cx},${cy + hh + thick} ${cx - hw},${cy + thick}`;
+const right = (cy: number) =>
+  `${cx},${cy + hh} ${cx + hw},${cy} ${cx + hw},${cy + thick} ${cx},${cy + hh + thick}`;
+---
+
+<svg
+  viewBox={`0 0 320 ${height}`}
+  class={className}
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    {slices.map((s, i) => (
+      <linearGradient id={`${uid}-${i}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color={s.top[0]} />
+        <stop offset="1" stop-color={s.top[1]} />
+      </linearGradient>
+    ))}
+  </defs>
+  {slices
+    .map((s, i) => ({ s, i, cy: hh + 2 + i * gap }))
+    .reverse()
+    .map(({ s, i, cy }) => (
+      <g opacity={s.opacity}>
+        <polygon points={left(cy)} fill={s.side} />
+        <polygon points={right(cy)} fill={s.side} opacity="0.8" />
+        <polygon
+          points={face(cy)}
+          fill={`url(#${uid}-${i})`}
+          stroke="#ffffff"
+          stroke-opacity="0.7"
+          stroke-width="1"
+        />
+      </g>
+    ))}
+</svg>

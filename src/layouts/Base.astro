@@ -130,7 +130,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={htmlLang[lang]} class="dark">
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -163,8 +163,8 @@ const jsonLd = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#020a1f" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f7f9ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1526" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e4ecf4" media="(prefers-color-scheme: light)" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content={profile.name} />
@@ -199,14 +199,14 @@ const jsonLd = {
         } catch {}
       })();
     </script>}
-    <!-- Apply theme before paint to avoid a flash. Dark is the default. -->
+    <!-- Apply theme before paint to avoid a flash. Light (Prisma) is the default. -->
     <script is:inline>
       (() => {
         const root = document.documentElement;
         root.classList.add('js');
-        let theme = 'dark';
+        let theme = 'light';
         try {
-          theme = localStorage.getItem('theme') ?? 'dark';
+          theme = localStorage.getItem('theme') ?? 'light';
         } catch {}
         root.classList.toggle('dark', theme === 'dark');
       })();

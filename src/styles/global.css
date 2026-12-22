@@ -2,22 +2,22 @@
 
 /* Self-hosted variable fonts (latin + latin-ext only; OFL licenses in public/fonts). */
 @font-face {
-  font-family: 'Inter Variable';
+  font-family: 'Outfit Variable';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url(/fonts/inter-latin-ext-wght-normal.woff2) format('woff2-variations');
+  src: url(/fonts/outfit-latin-ext-wght-normal.woff2) format('woff2-variations');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
     U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Inter Variable';
+  font-family: 'Outfit Variable';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url(/fonts/inter-latin-wght-normal.woff2) format('woff2-variations');
+  src: url(/fonts/outfit-latin-wght-normal.woff2) format('woff2-variations');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -46,22 +46,21 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Brand scale derived from #002882 */
+/* Prisma palette — "frosted glass": Frost → Abyss, one Signal accent used sparingly. */
 @theme {
-  --color-brand-50: #eef3ff;
-  --color-brand-100: #dbe5ff;
-  --color-brand-200: #bccfff;
-  --color-brand-300: #8eacff;
-  --color-brand-400: #5a80ff;
-  --color-brand-500: #3358f5;
-  --color-brand-600: #1a3ed6;
-  --color-brand-700: #0f2fae;
-  --color-brand-800: #002882;
-  --color-brand-900: #001d5e;
-  --color-brand-950: #00113a;
+  --color-frost: #eef3f8;
+  --color-ice: #d6e4f0;
+  --color-glacier: #a9c4dc;
+  --color-tide: #5a86b4;
+  --color-deep: #2e5280;
+  --color-abyss: #0f2038;
+  --color-abyss-2: #1f3e66;
+  --color-signal: #f26b4f;
 
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Outfit Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+
+  --radius-card: 28px;
 
   --animate-marquee: marquee 40s linear infinite;
   /* Decorative loops end within 5s (WCAG 2.2.2 Pause, Stop, Hide). */
@@ -80,7 +79,7 @@
   }
   @keyframes pulse-ring {
     0% {
-      box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent);
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-signal) 60%, transparent);
     }
     100% {
       box-shadow: 0 0 0 8px transparent;
@@ -88,113 +87,147 @@
   }
 }
 
-/* Semantic tokens — light */
+/* Semantic tokens — light (Prisma default) */
 :root {
-  --bg: #f7f9ff;
-  --surface: #ffffff;
-  --surface-2: #eef3ff;
-  --border: #dbe5ff;
-  --fg: #00113a;
-  --muted: #475380;
-  --primary: #002882;
-  --primary-hover: #0f2fae;
+  --bg: #e4ecf4;
+  --bg-end: #c9dae9;
+  --surface: rgb(255 255 255 / 0.55);
+  --surface-strong: rgb(255 255 255 / 0.8);
+  --surface-2: #eef3f8;
+  --glass-border: rgb(255 255 255 / 0.8);
+  --border: color-mix(in oklab, #0f2038 11%, transparent);
+  --fg: #0f2038;
+  --muted: #3e4c63;
+  --label: #4f5d73;
+  --primary: #0f2038;
+  --primary-hover: #1f3e66;
   --primary-fg: #ffffff;
-  --link: #0f2fae;
-  --accent: #0e7490;
-  --glow: color-mix(in oklab, #3358f5 18%, transparent);
-  --grid: color-mix(in oklab, #002882 7%, transparent);
+  --link: #2e5280;
+  --accent: #2e5280;
+  --data: #5a86b4;
+  --tile-from: #0f2038;
+  --tile-to: #1f3e66;
+  --glow: color-mix(in oklab, #ffffff 70%, transparent);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 24px 48px -28px rgb(46 82 128 / 0.35);
   color-scheme: light;
 }
 
-/* Semantic tokens — dark */
+/* Semantic tokens — dark (Abyss night) */
 .dark {
-  --bg: #020a1f;
-  --surface: #06122e;
-  --surface-2: #0a1a3f;
-  --border: color-mix(in oklab, #8eacff 14%, transparent);
-  --fg: #e6ecff;
-  --muted: #9aa8cc;
-  --primary: #1a3ed6;
-  --primary-hover: #3358f5;
-  --primary-fg: #ffffff;
-  --link: #8eacff;
-  --accent: #22d3ee;
-  --glow: color-mix(in oklab, #3358f5 35%, transparent);
-  --grid: color-mix(in oklab, #8eacff 6%, transparent);
+  --bg: #0a1526;
+  --bg-end: #12263f;
+  --surface: rgb(169 196 220 / 0.06);
+  --surface-strong: rgb(169 196 220 / 0.1);
+  --surface-2: rgb(169 196 220 / 0.08);
+  --glass-border: rgb(169 196 220 / 0.14);
+  --border: rgb(169 196 220 / 0.14);
+  --fg: #eef3f8;
+  --muted: #a9c4dc;
+  --label: #8fa9c4;
+  --primary: #eef3f8;
+  --primary-hover: #ffffff;
+  --primary-fg: #0f2038;
+  --link: #a9c4dc;
+  --accent: #a9c4dc;
+  --data: #5a86b4;
+  --tile-from: #2e5280;
+  --tile-to: #5a86b4;
+  --glow: color-mix(in oklab, #5a86b4 30%, transparent);
+  --shadow: 0 24px 48px -28px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
   --color-surface-2: var(--surface-2);
+  --color-glass: var(--glass-border);
   --color-line: var(--border);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
+  --color-label: var(--label);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-fg: var(--primary-fg);
   --color-link: var(--link);
   --color-accent: var(--accent);
+  --color-data: var(--data);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
   }
 
   body {
-    @apply bg-bg font-sans text-fg antialiased;
+    @apply font-sans text-fg antialiased;
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, var(--glow), transparent 60%),
+      radial-gradient(50rem 36rem at -10% 40%, var(--glow), transparent 60%),
+      linear-gradient(180deg, var(--bg), var(--bg-end)) fixed;
+    background-color: var(--bg);
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--primary) 35%, transparent);
+    background: color-mix(in oklab, var(--color-tide) 35%, transparent);
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 }
 
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
 }
+/* Frosted glass card */
 @utility card {
-  @apply rounded-2xl border border-line bg-surface/70 backdrop-blur-sm;
+  @apply rounded-[28px] border border-glass bg-surface backdrop-blur-[20px];
+  box-shadow: var(--shadow);
+}
+/* The one dark Abyss card per screen */
+@utility card-abyss {
+  @apply rounded-[28px] border border-glacier/15 text-frost;
+  background:
+    radial-gradient(40rem 22rem at 85% -10%, rgb(90 134 180 / 0.45), transparent 60%),
+    linear-gradient(135deg, var(--color-abyss), var(--color-abyss-2));
+  box-shadow: 0 30px 60px -30px rgb(15 32 56 / 0.6);
+}
+/* Mono uppercase label */
+@utility label {
+  @apply font-mono text-[11px] tracking-[0.12em] text-label uppercase;
+}
+/* Big thin number / display text */
+@utility display {
+  @apply font-light tracking-[-0.03em];
 }
 @utility chip {
-  @apply inline-flex items-center rounded-full border border-line bg-surface-2/60 px-3 py-1 font-mono text-xs text-muted;
+  @apply inline-flex items-center rounded-full border border-glass bg-surface-strong px-3 py-1 font-mono text-xs text-muted;
+}
+/* Small Abyss pill, e.g. "↑ 24%" */
+@utility badge {
+  @apply inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 font-mono text-[11px] font-medium text-primary-fg;
+}
+/* Icon tile — Abyss gradient square */
+@utility tile {
+  @apply grid place-items-center rounded-2xl text-white;
+  background: linear-gradient(135deg, var(--tile-from), var(--tile-to));
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-200;
 }
 @utility btn-primary {
-  @apply btn bg-primary text-primary-fg shadow-lg shadow-brand-600/20 hover:-translate-y-0.5 hover:bg-primary-hover;
+  @apply btn bg-primary text-primary-fg shadow-lg shadow-abyss/20 hover:-translate-y-0.5 hover:bg-primary-hover;
 }
 @utility btn-ghost {
-  @apply btn border border-line bg-surface/60 text-fg hover:-translate-y-0.5 hover:border-brand-400/50;
-}
-
-@layer components {
-  .grid-bg {
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
-  }
-
-  .text-gradient {
-    @apply bg-gradient-to-r from-brand-500 via-brand-400 to-accent bg-clip-text text-transparent;
-  }
-  .dark .text-gradient {
-    @apply from-brand-300 via-brand-400 to-accent;
-  }
+  @apply btn border border-glass bg-surface-strong text-fg backdrop-blur-md hover:-translate-y-0.5 hover:border-glacier;
 }
 
 /* Testimonials carousel — highlight only the centered slide (JS only) */
@@ -209,7 +242,7 @@
   transform: scale(0.94);
 }
 .js [data-carousel] [data-slide][data-active] > figure {
-  border-color: color-mix(in oklab, var(--color-brand-400) 35%, transparent);
+  border-color: var(--color-glacier);
 }
 html:not(.js) [data-controls] {
   display: none;

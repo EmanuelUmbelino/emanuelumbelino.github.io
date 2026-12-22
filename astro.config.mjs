@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -14,15 +13,6 @@ export default defineConfig({
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
   },
-  integrations: [
-    sitemap({
-      lastmod: new Date(),
-      i18n: {
-        defaultLocale: 'en',
-        locales: { en: 'en', pt: 'pt-BR' },
-      },
-    }),
-  ],
   vite: {
     plugins: [tailwindcss()],
   },
