@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Only process.env is needed here; declared to avoid pulling in @types/node.
+declare const process: { env: Record<string, string | undefined> };
+
 const PORT = 4322;
 
 export default defineConfig({
@@ -13,8 +16,8 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] }, grepInvert: /@mobile/ },
+    { name: 'mobile', use: { ...devices['Pixel 7'] }, grep: /@mobile/ },
   ],
   webServer: {
     command: `npm run preview -- --port ${PORT}`,

@@ -55,22 +55,22 @@ const initials = (name: string) =>
         >
           <figure class="card flex h-full flex-col p-6 sm:p-9">
             <svg
-              class="size-8 text-brand-400/60"
+              class="size-8 text-glacier"
               viewBox="0 0 32 32"
               fill="currentColor"
               aria-hidden="true"
             >
               <path d="M9.3 25c-2.6 0-4.8-2.1-4.8-5.3 0-5 3.6-10 9-12.2l1 1.6c-3 1.6-4.8 4-5.1 6.5 2.7-.3 4.6 1.6 4.6 4.1 0 3-2 5.3-4.7 5.3Zm13.4 0c-2.6 0-4.8-2.1-4.8-5.3 0-5 3.6-10 9-12.2l1 1.6c-3 1.6-4.8 4-5.1 6.5 2.7-.3 4.6 1.6 4.6 4.1 0 3-2 5.3-4.7 5.3Z" />
             </svg>
-            <blockquote class="mt-4 flex-1 leading-relaxed text-pretty text-fg/90 sm:text-lg">
+            <blockquote class="mt-4 flex-1 leading-relaxed font-light text-pretty text-fg sm:text-xl">
               <p>{item.quote[lang]}</p>
             </blockquote>
             {item.translatedFrom && item.translatedFrom !== lang && (
-              <p class="mt-3 font-mono text-[11px] text-muted">{t('testimonials.translated')}</p>
+              <p class="label mt-3 normal-case tracking-normal">{t('testimonials.translated')}</p>
             )}
             <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5">
               <span
-                class="grid size-10 shrink-0 place-items-center rounded-full bg-brand-800 text-sm font-semibold text-white"
+                class="tile size-10 shrink-0 rounded-full text-sm font-medium"
                 aria-hidden="true"
               >
                 {initials(item.name)}
@@ -80,7 +80,7 @@ const initials = (name: string) =>
                   href={item.linkedin}
                   target="_blank"
                   rel="noopener"
-                  class="font-semibold transition-colors hover:text-link"
+                  class="font-medium transition-colors hover:text-link"
                 >
                   {item.name}
                 </a>
@@ -99,7 +99,7 @@ const initials = (name: string) =>
         data-prev
         aria-controls="testimonials-track"
         aria-label={t('carousel.prev')}
-        class="grid size-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-brand-400/50 hover:text-fg"
+        class="grid size-10 place-items-center rounded-full border border-glass bg-surface-strong text-muted backdrop-blur-md transition-colors hover:border-glacier hover:text-fg"
       >
         <Icon name="chevron-left" size={18} />
       </button>
@@ -112,10 +112,10 @@ const initials = (name: string) =>
             aria-label={`${t('carousel.goTo')} ${i + 1}`}
             class="group flex min-w-6 justify-center px-1 py-3"
           >
-            <span class="relative block h-1.5 w-1.5 overflow-hidden rounded-full bg-line transition-all duration-300 group-hover:bg-muted group-aria-[current=true]:w-8 group-aria-[current=true]:bg-surface-2">
+            <span class="relative block h-2 w-2 overflow-hidden rounded-full bg-glacier transition-all duration-300 group-hover:bg-data group-aria-[current=true]:w-10 group-aria-[current=true]:bg-surface-strong dark:bg-glacier/40">
               <span
                 data-fill
-                class="carousel-fill absolute inset-0 origin-left rounded-full bg-accent"
+                class="carousel-fill absolute inset-0 origin-left rounded-full bg-gradient-to-r from-deep to-data"
               />
             </span>
           </button>
@@ -126,7 +126,7 @@ const initials = (name: string) =>
         data-next
         aria-controls="testimonials-track"
         aria-label={t('carousel.next')}
-        class="grid size-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-brand-400/50 hover:text-fg"
+        class="grid size-10 place-items-center rounded-full border border-glass bg-surface-strong text-muted backdrop-blur-md transition-colors hover:border-glacier hover:text-fg"
       >
         <Icon name="chevron-right" size={18} />
       </button>
@@ -146,12 +146,7 @@ const initials = (name: string) =>
   </div>
 
   <p class="container-page mt-6 text-center">
-    <a
-      href={profile.social.linkedin}
-      target="_blank"
-      rel="noopener"
-      class="inline-flex items-center gap-2 font-mono text-sm text-link hover:underline"
-    >
+    <a href={profile.social.linkedin} target="_blank" rel="noopener" class="btn-ghost px-5 py-2.5">
       <Icon name="linkedin" size={14} />
       {t('testimonials.more')}
     </a>
